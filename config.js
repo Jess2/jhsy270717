@@ -4,17 +4,19 @@
  * - 사진·그림은 images/ 폴더에 넣고 경로를 적어 주세요. 비워 두면 '자리' 표시가 나와요.
  */
 window.WEDDING = {
-  groom: { name: '신랑', en: 'Groom', father: '○○○', mother: '○○○', relation: '아들', photo: '' },
-  bride: { name: '신부', en: 'Bride', father: '○○○', mother: '○○○', relation: '딸', photo: '' },
+  groom: { name: '김진형', en: 'Kim Jinhyoung', father: '김윤기', mother: '김영주', relation: '장남', photo: '' },
+  bride: { name: '정소연', en: 'Jung Soyeon', father: '정재하', mother: '최경아', relation: '장녀', photo: '' },
 
   // 예식 일시 (한국 시간)
-  date: '2027-07-17T12:00:00+09:00',
+  date: '2027-07-17T17:00:00+09:00',
 
   venue: {
-    name: '○○웨딩홀',
-    en: '○○ WEDDING HALL',
-    hall: '○층 ○○홀',
-    address: '서울 ○○구 ○○로 000',
+    name: '호텔 앙코르 이비스 앰배서더 수원',
+    en: 'HOTEL ENCORE IBIS AMBASSADOR SUWON',
+    hall: '15층 베르사이유홀',
+    hallEn: 'VERSAILLES HALL, 15F',
+    address: '경기 수원시 팔달구 권광로 132 (인계동 1132-12)',
+    tel: '031-230-5500',
     notice: '', // 예: '○○역 3번 출구에서 도보 5분 거리입니다'
   },
 
@@ -34,8 +36,8 @@ window.WEDDING = {
 
   // 인사말 (문단마다 배열 하나)
   greeting: [
-    ['서로 다른 계절을 지나온 두 사람이', '같은 계절 안에서 만나', '이제 한 걸음을 함께 내딛으려 합니다.'],
-    ['초록이 가장 짙은 여름날,', '저희의 시작을 곁에서 지켜봐 주세요.'],
+    ['서로 다른 길을 걸어온 두 사람이', '이제는 같은 길을 함께 걸어가려 합니다.'],
+    ['소중한 분들을 모시고 평생을 약속하는 날,', '저희의 새로운 시작을 축복해 주시면 감사하겠습니다.'],
   ],
 
   // 장면별 이야기: 장마다 사진을 여러 장 넣을 수 있어요 (src: 사진 경로, cap: 사진 아래 한 줄)
@@ -62,9 +64,25 @@ window.WEDDING = {
 
   // 오시는 길
   transport: [
-    { title: '지하철', lines: ['○호선 ○○역 ○번 출구 도보 ○분'] },
-    { title: '버스', lines: ['○○ 정류장 하차', '간선 000 · 지선 0000'] },
-    { title: '주차', lines: ['건물 지하 주차장 (2시간 무료)'] },
+    { title: '지하철', lines: ['수인분당선 수원시청역 2번 출구', '도보 약 3분'] },
+    {
+      title: '버스',
+      lines: [
+        '수원시청역 2번 출구, 벽산그랜드코아 하차',
+        '일반 13-1, 20-2, 80, 99-2, 202',
+        '직행 3002, 4000, 4500',
+        '수원시청역 1번 출구, 국민연금공단·경인일보 하차',
+        '일반 11-1, 61, 80, 81, 82-1',
+      ],
+    },
+    {
+      title: '자가용',
+      lines: [
+        "내비게이션에 '이비스 앰배서더 수원' 입력",
+        '건물 전용 지하주차장 2시간 무료',
+        '만차 시 안내 요원에 따라 외부 주차 (셔틀버스 상시 운행)',
+      ],
+    },
   ],
 
   // 안내 (누르면 펼쳐짐)
@@ -76,14 +94,14 @@ window.WEDDING = {
   // 마음 전하실 곳 (kakaopay: 카카오페이 송금 링크가 있으면 적어 주세요)
   accounts: {
     groom: [
-      { role: '신랑', name: '신랑', bank: '○○은행', number: '000-0000-0000', kakaopay: '' },
-      { role: '아버지', name: '○○○', bank: '○○은행', number: '000-0000-0000', kakaopay: '' },
-      { role: '어머니', name: '○○○', bank: '○○은행', number: '000-0000-0000', kakaopay: '' },
+      { role: '신랑', name: '김진형', bank: '○○은행', number: '000-0000-0000', kakaopay: '' },
+      { role: '아버지', name: '김윤기', bank: '○○은행', number: '000-0000-0000', kakaopay: '' },
+      { role: '어머니', name: '김영주', bank: '○○은행', number: '000-0000-0000', kakaopay: '' },
     ],
     bride: [
-      { role: '신부', name: '신부', bank: '○○은행', number: '000-0000-0000', kakaopay: '' },
-      { role: '아버지', name: '○○○', bank: '○○은행', number: '000-0000-0000', kakaopay: '' },
-      { role: '어머니', name: '○○○', bank: '○○은행', number: '000-0000-0000', kakaopay: '' },
+      { role: '신부', name: '정소연', bank: '○○은행', number: '000-0000-0000', kakaopay: '' },
+      { role: '아버지', name: '정재하', bank: '○○은행', number: '000-0000-0000', kakaopay: '' },
+      { role: '어머니', name: '최경아', bank: '○○은행', number: '000-0000-0000', kakaopay: '' },
     ],
   },
 

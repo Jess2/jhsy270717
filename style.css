@@ -439,6 +439,8 @@ body.opened .cv-anim { opacity: 1; transform: none; }
 }
 
 /* 누르는 곳마다 떨어지는 나뭇잎 */
+.tel { font: 400 12px/1.6 var(--en); letter-spacing: .08em; color: var(--soft); margin-top: 6px; }
+.tel a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
 .leaf-layer { position: fixed; inset: 0; z-index: 45; pointer-events: none; overflow: hidden; }
 .leaf-layer i { position: absolute; border-radius: 0 80% 0 80%; will-change: transform, opacity; }
 

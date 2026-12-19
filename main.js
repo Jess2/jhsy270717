@@ -177,6 +177,7 @@
         <p class="venue-name">${esc(W.venue.name)}</p>
         ${W.venue.hall ? `<p class="venue-hall">${esc(W.venue.hall)}</p>` : ''}
         <p class="addr"><span>${esc(W.venue.address)}</span><button type="button" class="chip" data-copy="${esc(W.venue.address)}" data-msg="주소를 복사했어요">주소 복사</button></p>
+        ${W.venue.tel ? `<p class="tel">TEL <a href="tel:${esc(W.venue.tel.replace(/[^0-9+]/g, ''))}">${esc(W.venue.tel)}</a></p>` : ''}
         ${W.venue.notice ? `<p class="notice">${esc(W.venue.notice)}</p>` : ''}
         <div class="ways">${W.transport.map((t) => `<div class="way"><h4>${esc(t.title)}</h4><div>${t.lines.map(esc).join('<br>')}</div></div>`).join('')}</div>
       </div>
