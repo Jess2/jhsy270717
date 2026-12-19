@@ -204,8 +204,8 @@ body.opened .cv-anim { opacity: 1; transform: none; }
 .chapter + .chapter { margin-top: 120px; }
 .chapter { opacity: 0; transform: translateY(60px); transition: opacity 1.4s ease, transform 1.4s cubic-bezier(.2,.7,.2,1); }
 .chapter.in { opacity: 1; transform: none; }
-.ch-no { font: 400 72px/1 var(--en); color: transparent; -webkit-text-stroke: 1px var(--sage); letter-spacing: -.02em; }
-.ch-kicker { font: 500 10px/1 var(--mono); letter-spacing: .3em; color: var(--sage); margin-top: 6px; }
+.ch-no { font: 200 72px/1 "Montserrat", sans-serif; color: transparent; -webkit-text-stroke: 1px var(--sage); letter-spacing: -.02em; }
+.ch-kicker { font: 500 10px/1 "Montserrat", sans-serif; letter-spacing: .3em; color: var(--sage); margin-top: 6px; }
 .chapter h3 { font: 700 22px/1.45 var(--serif); margin: 14px 0 24px; }
 /* 사진: 안개가 걷히듯 */
 .reel { position: relative; overflow: hidden; clip-path: inset(14% 0 14% 0); opacity: .35; transform: scale(1.04); transition: clip-path 1.4s cubic-bezier(.3,.7,.2,1), opacity 1.4s ease, transform 1.6s cubic-bezier(.3,.7,.2,1); }
