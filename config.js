@@ -4,8 +4,8 @@
  * - 사진·그림은 images/ 폴더에 넣고 경로를 적어 주세요. 비워 두면 '자리' 표시가 나와요.
  */
 window.WEDDING = {
-  groom: { name: '김진형', en: 'Kim Jinhyoung', father: '김윤기', mother: '김영주', relation: '장남', photo: '' },
-  bride: { name: '정소연', en: 'Jung Soyeon', father: '정재하', mother: '최경아', relation: '장녀', photo: '' },
+  groom: { name: '김진형', nick: '진형이', en: 'Kim Jinhyoung', father: '김윤기', mother: '김영주', relation: '장남', photo: '' },
+  bride: { name: '정소연', nick: '소연이', en: 'Jung Soyeon', father: '정재하', mother: '최경아', relation: '장녀', photo: '' },
 
   // 예식 일시 (한국 시간)
   date: '2027-07-17T17:00:00+09:00',

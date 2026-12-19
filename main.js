@@ -184,16 +184,6 @@
     </div>
   </section>`);
 
-  // 예식 안내
-  html.push(`
-  <section id="guide" class="sec cream">
-    <p class="label" data-reveal>GUIDE</p>
-    <h2 class="title" data-reveal>예식 안내</h2>
-    <div class="acc" data-reveal style="--d:.1s">
-      ${W.guide.map((g) => `<details><summary>${esc(g.title)}</summary><div class="body"><p>${g.body.map(esc).join('<br>')}</p></div></details>`).join('')}
-    </div>
-  </section>`);
-
   // 마음 전하실 곳: 신랑 측 / 신부 측을 눌러 펼치기
   const copyIcon = '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="8.5" height="8.5" rx="1.5"/><path d="M3 10.5V3.8C3 3.4 3.4 3 3.8 3h6.7"/></svg>';
   const rows = (list) => list.map((a) => `<div class="acct-row">
@@ -208,14 +198,26 @@
         <summary><b>${label}</b><small>${en}</small><i aria-hidden="true"></i></summary>
         <div class="acct-body">${rows(list)}</div>
       </details>`;
+  // 예식 안내 + 마음 전하실 곳을 한 섹션에
+  const guideRows = W.guide.map((g) => `<details>
+        <summary><b>${esc(g.title)}</b><i aria-hidden="true"></i></summary>
+        <div class="acct-body"><p class="guide-body">${g.body.map(esc).join('<br>')}</p></div>
+      </details>`).join('');
   html.push(`
-  <section id="account" class="sec">
-    <p class="label" data-reveal>WITH LOVE</p>
-    <h2 class="title" data-reveal>마음 전하실 곳</h2>
-    <p class="love-msg" data-reveal style="--d:.1s">참석이 어려우신 분들을 위해 계좌번호를 남겨 둡니다.<br>너그러운 마음으로 양해 부탁드립니다.</p>
-    <div class="acct" data-reveal style="--d:.2s">
-      ${group('신랑 측', 'GROOM', W.accounts.groom)}
-      ${group('신부 측', 'BRIDE', W.accounts.bride)}
+  <section id="info" class="sec cream">
+    <p class="label" data-reveal>INFORMATION</p>
+    <h2 class="title" data-reveal>안내 말씀</h2>
+    <div class="info-group" data-reveal style="--d:.1s">
+      <h3 class="sub-title">예식 안내</h3>
+      <div class="acct">${guideRows}</div>
+    </div>
+    <div class="info-group" data-reveal style="--d:.15s">
+      <h3 class="sub-title">마음 전하실 곳</h3>
+      <p class="love-msg">참석이 어려우신 분들을 위해<br>계좌번호를 남겨 둡니다.<br>너그러운 마음으로 양해 부탁드립니다.</p>
+      <div class="acct">
+        ${group('신랑 측', 'GROOM', W.accounts.groom)}
+        ${group('신부 측', 'BRIDE', W.accounts.bride)}
+      </div>
     </div>
   </section>`);
 
@@ -235,12 +237,12 @@
     <div class="credits" id="credits" data-reveal style="--d:.25s" role="button" tabindex="0" aria-label="엔딩 크레딧, 누르면 다시 재생">
       <div class="roll">${credits.map((c) => `<div class="cr"><p class="ck">${esc(c.k)}</p><p class="cv">${c.v.map(esc).join('<br>')}</p></div>`).join('')}</div>
     </div>
-    <p class="sig" data-reveal style="--d:.3s">${esc(W.groom.name)} &amp; ${esc(W.bride.name)}</p>
-    <div class="share" data-reveal style="--d:.4s">
+    <p class="sig">${esc(W.groom.name)}<i>&amp;</i>${esc(W.bride.name)}</p>
+    <div class="share">
       <button type="button" id="shareBtn">공유하기</button>
       <button type="button" data-copy="${esc(location.href.split('#')[0])}" data-msg="링크를 복사했어요">링크 복사</button>
     </div>
-    <p class="copy">${esc(W.groom.en)} &amp; ${esc(W.bride.en)} · ${y}.${mmdd}</p>
+    <p class="copy">MADE BY SOYEON, WITH JINHYOUNG</p>
   </footer>`);
 
   $('#app').innerHTML = html.join('');
@@ -249,7 +251,7 @@
   /* ---------------- D-day / 카운트다운 ---------------- */
   const now = new Date(new Date().toLocaleString('en-US', KST));
   const diff = Math.round((Date.UTC(y, m - 1, d) - Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())) / 86400000);
-  $('#dday').innerHTML = diff > 0 ? `${esc(W.groom.name)} ♥ ${esc(W.bride.name)}의 결혼식까지` : diff === 0 ? '오늘, 저희 결혼합니다' : `함께한 지 <b>${-diff}</b>일째`;
+  $('#dday').innerHTML = diff > 0 ? `${esc(W.groom.nick)}와 ${esc(W.bride.nick)}의 결혼식까지` : diff === 0 ? '오늘, 저희 결혼합니다' : `함께한 지 <b>${-diff}</b>일째`;
   const countEl = $('#count');
   const tick = () => {
     const ms = date.getTime() - Date.now();
