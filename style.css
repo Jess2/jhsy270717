@@ -20,6 +20,8 @@
   --pen: "Nanum Pen Script", cursive;
   --col: 640px;
   --wide: 1080px;
+  /* 넓은 화면에서 내용을 가운데 1080px 안에 두는 좌우 여백 */
+  --edge: max(8%, calc((100% - var(--wide)) / 2));
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; }
@@ -339,9 +341,9 @@ body.opened .cv-date span:nth-child(5) { transition-delay: .32s; }
 
   /* 표지 */
   .cv-img { height: 78svh; min-height: 580px; }
-  .cv-char { left: 8%; top: calc(78svh - 110px); width: 200px; }
-  .cv-date { right: 7%; font-size: clamp(170px, 18vw, 280px); }
-  .cv-info { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; column-gap: 60px; padding: 130px 8% 170px; }
+  .cv-char { left: var(--edge); top: calc(78svh - 110px); width: 200px; }
+  .cv-date { right: var(--edge); font-size: clamp(170px, 18vw, 240px); }
+  .cv-info { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; column-gap: 60px; padding: 130px var(--edge) 170px; }
   .cv-names { font-size: 28px; }
   .cv-phrase { font-size: 20px; }
   .cv-right { text-align: right; }
@@ -382,10 +384,10 @@ body.opened .cv-date span:nth-child(5) { transition-delay: .32s; }
 
   /* 갤러리 */
   #gallery { padding: 170px 0 140px; }
-  #gallery > .label, #gallery > .title { max-width: calc(var(--wide) + 16%); padding-inline: 8%; }
-  .gal-track { padding-inline: max(8%, calc((100% - var(--wide)) / 2)); scroll-padding-inline: max(8%, calc((100% - var(--wide)) / 2)); gap: 18px; }
-  .gal-track button { flex-basis: 30%; }
-  .gal-bar { padding-inline: max(8%, calc((100% - var(--wide)) / 2)); max-width: none; }
+  #gallery > .label, #gallery > .title { max-width: none; padding-inline: var(--edge); }
+  .gal-track { padding-inline: var(--edge); scroll-padding-inline: var(--edge); gap: 18px; }
+  .gal-track button { flex-basis: clamp(260px, 26vw, 340px); }
+  .gal-bar { padding-inline: var(--edge); max-width: none; }
 
   /* 오시는 길 + 안내 */
   #location > .loc-grid, #location > .label, #location > .title, #guide > * { max-width: var(--wide); }
