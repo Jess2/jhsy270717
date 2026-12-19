@@ -4,7 +4,7 @@
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const photo = (src, alt = '') => (src ? `<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy">` : '<div class="ph" aria-hidden="true"></div>');
+  const photo = (src, alt = '', label = '사진 자리') => (src ? `<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy">` : `<div class="ph" data-label="${esc(label)}" aria-hidden="true"></div>`);
   const names = (s) => String(s).replace(/\{groom\}/g, W.groom.name).replace(/\{bride\}/g, W.bride.name);
   const pad = (n) => String(n).padStart(2, '0');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -24,29 +24,22 @@
   const timeKo = `${hour < 12 ? '오전' : '오후'} ${hour % 12 || 12}시${minute ? ` ${minute}분` : ''}`;
   const mmdd = `${pad(m)}.${pad(d)}`;
   const monthEn = new Intl.DateTimeFormat('en-US', { ...KST, month: 'long' }).format(date).toUpperCase();
+  const dateDots = `${y}. ${pad(m)}. ${pad(d)}`;
 
   /* ---------------- 그리기 ---------------- */
   const html = [];
 
-  // 표지: 사진 + 큰 날짜 + 캐릭터
+  // 표지: 전체 화면 사진
   html.push(`
   <section id="cover">
-    <div class="cv-img">
-      ${photo(W.cover.photo, '두 사람의 사진')}
-      <p class="cv-script">We are getting married</p>
-      <p class="cv-date" aria-label="${m}월 ${d}일">${[...mmdd].map((c) => `<span>${c}</span>`).join('')}</p>
+    <div class="cv-photo">${photo(W.cover.photo, '두 사람의 사진')}</div>
+    <div class="cv-top cv-anim" style="--d:.6s"><span>WEDDING INVITATION</span><span>${y}</span></div>
+    <div class="cv-bottom">
+      <p class="cv-when cv-anim" style="--d:.9s">${dateDots} ${esc(dowEn.slice(0, 3))} · ${timeEn}</p>
+      <h1 class="cv-names cv-anim" style="--d:1.1s">${esc(W.groom.name)}<i>and</i>${esc(W.bride.name)}</h1>
+      <p class="cv-where cv-anim" style="--d:1.3s">${esc(W.venue.name)}${W.venue.hall ? ` ${esc(W.venue.hall)}` : ''}</p>
     </div>
-    <div class="cv-char">${W.cover.character ? `<img src="${esc(W.cover.character)}" alt="두 사람 캐릭터">` : '<span class="slot">우리 캐릭터<br>자리</span>'}</div>
-    <div class="cv-info">
-      <div data-reveal>
-        <h1 class="cv-names">${esc(W.groom.name)}<i>&amp;</i>${esc(W.bride.name)}</h1>
-        <p class="cv-phrase">${esc(W.cover.phrase)}</p>
-      </div>
-      <div class="cv-right" data-reveal style="--d:.15s">
-        <div class="cv-rule"></div>
-        <p class="cv-when">${y}. ${pad(m)}. ${pad(d)} ${dowEn.slice(0, 3)} ${timeEn}<br>${esc(W.venue.en)}</p>
-      </div>
-    </div>
+    <span class="cv-cue" aria-hidden="true"></span>
   </section>`);
 
   // 인사말: 밤의 숲, 떨어지는 잎
@@ -73,30 +66,33 @@
     <div class="people">${person(W.groom, 'GROOM')}<span class="amp" aria-hidden="true">&amp;</span>${person(W.bride, 'BRIDE')}</div>
   </section>`);
 
-  // 장면별 이야기: 밤의 숲
+  // 장면별 이야기: 장마다 여러 장의 사진
+  const shots = (c) => (c.photos.length ? c.photos : ['']).map((p) => (typeof p === 'string' ? { src: p, cap: '' } : p));
   html.push(`
   <section id="story" class="sec forest">
     <p class="label" data-reveal>OUR STORY</p>
     <h2 class="title" data-reveal>우리가 걸어온 계절</h2>
     ${W.chapters.map((c, i) => {
-      const pics = c.photos.length ? c.photos : [''];
+      const list = shots(c);
       return `<article class="chapter${i % 2 ? ' alt' : ''}">
-        <div class="ch-head" data-reveal>
+        <div class="ch-head">
           <p class="ch-no">${pad(i + 1)}</p>
           <p class="ch-kicker">CHAPTER</p>
           <h3>${esc(c.title)}</h3>
         </div>
-        <div class="ch-media" data-reveal style="--d:.1s">
-          <div class="reel"><div class="reel-track">${pics.map((p, j) => photo(p, `${c.title} ${j + 1}`)).join('')}</div></div>
-          ${pics.length > 1 ? `<div class="dots">${pics.map((_, j) => `<button type="button" class="${j ? '' : 'on'}" aria-label="${j + 1}번째 사진"></button>`).join('')}</div>` : ''}
-          ${c.caption ? `<p class="cap">${esc(c.caption)}</p>` : ''}
+        <div class="ch-media">
+          <div class="reel"><div class="reel-track">${list.map((s, j) => `<figure>${photo(s.src, s.cap || `${c.title} ${j + 1}`, `사진 자리 ${j + 1} / ${list.length}`)}</figure>`).join('')}</div></div>
+          <div class="reel-meta">
+            <p class="reel-cap">${esc(list[0].cap)}</p>
+            ${list.length > 1 ? `<div class="dots">${list.map((_, j) => `<button type="button" class="${j ? '' : 'on'}" aria-label="${j + 1}번째 사진"></button>`).join('')}</div>` : ''}
+          </div>
         </div>
-        <p class="txt" data-reveal style="--d:.2s">${c.text.map(esc).join('<br>')}</p>
+        <p class="txt">${c.text.map(esc).join('<br>')}</p>
       </article>`;
     }).join('')}
   </section>`);
 
-  // 갤러리: 크게 넘겨보기
+  // 갤러리
   const gallery = W.gallery.length ? W.gallery : Array(8).fill('');
   html.push(`
   <section id="gallery">
@@ -184,34 +180,62 @@
         <div class="ways">${W.transport.map((t) => `<div class="way"><h4>${esc(t.title)}</h4><div>${t.lines.map(esc).join('<br>')}</div></div>`).join('')}</div>
       </div>
     </div>
-  </section>
-  <section id="guide" class="sec cream">
-    <p class="label" data-reveal>GUIDE</p>
-    <div class="acc" data-reveal style="--d:.1s">
-      ${W.guide.map((g) => `<details><summary>${esc(g.title)}</summary><div class="body"><p>${g.body.map(esc).join('<br>')}</p></div></details>`).join('')}
+    <div class="guide">
+      <p class="label" data-reveal>GUIDE</p>
+      <div class="acc" data-reveal style="--d:.1s">
+        ${W.guide.map((g) => `<details><summary>${esc(g.title)}</summary><div class="body"><p>${g.body.map(esc).join('<br>')}</p></div></details>`).join('')}
+      </div>
     </div>
   </section>`);
 
-  // 마음 전하실 곳
-  const acctList = (list) =>
-    list.map((a) => `<div class="acct"><div><p class="who">${esc(a.role)}<b>${esc(a.name)}</b></p><p class="no">${esc(a.bank)} ${esc(a.number)}</p></div>
-      <button type="button" data-copy="${esc(`${a.bank} ${a.number}`)}" data-msg="계좌번호를 복사했어요">복사</button></div>`).join('');
+  // 마음 전하실 곳: 탭 + 카드
+  const copyIcon = '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="8.5" height="8.5" rx="1.5"/><path d="M3 10.5V3.8C3 3.4 3.4 3 3.8 3h6.7"/></svg>';
+  const cards = (list) => list.map((a) => `<div class="card">
+      <div>
+        <p class="who"><span class="role">${esc(a.role)}</span>${esc(a.name)}</p>
+        <p class="bank">${esc(a.bank)}</p>
+        <p class="no">${esc(a.number)}</p>
+      </div>
+      <div class="acts">
+        <button type="button" class="copy-btn" data-copy="${esc(`${a.bank} ${a.number}`)}" data-msg="계좌번호를 복사했어요">${copyIcon}<span>복사</span></button>
+        ${a.kakaopay ? `<a class="pay" href="${esc(a.kakaopay)}" target="_blank" rel="noopener">카카오페이</a>` : ''}
+      </div>
+    </div>`).join('');
   html.push(`
-  <section id="account" class="sec cream" style="padding-top:20px;padding-bottom:150px">
+  <section id="account" class="sec">
     <p class="label" data-reveal>WITH LOVE</p>
     <h2 class="title" data-reveal>마음 전하실 곳</h2>
     <p class="love-msg" data-reveal style="--d:.1s">참석이 어려우신 분들을 위해 계좌번호를 남겨 둡니다.<br>너그러운 마음으로 양해 부탁드립니다.</p>
-    <div class="acc" data-reveal style="--d:.2s">
-      <details><summary>신랑 측</summary><div class="body">${acctList(W.accounts.groom)}</div></details>
-      <details><summary>신부 측</summary><div class="body">${acctList(W.accounts.bride)}</div></details>
+    <div data-reveal style="--d:.2s">
+      <div class="tabs" role="tablist">
+        <button type="button" role="tab" id="tab-groom" aria-controls="side-groom" aria-selected="true">신랑 측</button>
+        <button type="button" role="tab" id="tab-bride" aria-controls="side-bride" aria-selected="false">신부 측</button>
+      </div>
+      <div class="acct-wrap">
+        <div class="side" id="side-groom" role="tabpanel" aria-labelledby="tab-groom"><p class="side-title">GROOM</p><div class="cards">${cards(W.accounts.groom)}</div></div>
+        <div class="side" id="side-bride" role="tabpanel" aria-labelledby="tab-bride" hidden><p class="side-title">BRIDE</p><div class="cards">${cards(W.accounts.bride)}</div></div>
+      </div>
     </div>
   </section>`);
 
+  // 엔딩: 천천히 올라가는 크레딧
+  const credits = W.credits.length ? W.credits : [
+    { k: '두 사람', v: [`${W.groom.name} · ${W.bride.name}`] },
+    { k: '키워 주신 분들', v: [`${W.groom.father} · ${W.groom.mother}`, `${W.bride.father} · ${W.bride.mother}`] },
+    { k: '함께한 사람들', v: ['두 사람의 계절마다', '곁에 있어 준 모든 분들'] },
+    ...(W.musicTitle ? [{ k: '음악', v: [W.musicTitle] }] : []),
+    { k: '그리고', v: ['이 페이지를 열어 준', '바로 당신'] },
+    { k: '다음 계절에서 만나요', v: [`${dateDots} ${timeKo}`, W.venue.name] },
+  ];
   html.push(`
   <footer id="footer" class="forest no-bottom">
-    <p class="pen" data-reveal>와주셔서 고맙습니다</p>
-    <p class="msg" data-reveal style="--d:.1s">함께해 주시는 모든 분께<br>진심으로 감사드립니다.</p>
-    <div class="share" data-reveal style="--d:.2s">
+    <p class="ending" data-reveal>and our seasons go on</p>
+    <p class="end-thanks" data-reveal style="--d:.15s">저희의 시작을 축복해 주셔서 감사합니다</p>
+    <div class="credits" id="credits" data-reveal style="--d:.25s" role="button" tabindex="0" aria-label="엔딩 크레딧, 누르면 다시 재생">
+      <div class="roll">${credits.map((c) => `<div class="cr"><p class="ck">${esc(c.k)}</p><p class="cv">${c.v.map(esc).join('<br>')}</p></div>`).join('')}</div>
+    </div>
+    <p class="sig" data-reveal style="--d:.3s">${esc(W.groom.name)} &amp; ${esc(W.bride.name)}</p>
+    <div class="share" data-reveal style="--d:.4s">
       <button type="button" id="shareBtn">공유하기</button>
       <button type="button" data-copy="${esc(location.href.split('#')[0])}" data-msg="링크를 복사했어요">링크 복사</button>
     </div>
@@ -222,13 +246,12 @@
   document.title = `${W.groom.name} ♥ ${W.bride.name} 결혼합니다`;
 
   /* ---------------- D-day / 카운트다운 ---------------- */
-  const target = date.getTime();
   const now = new Date(new Date().toLocaleString('en-US', KST));
   const diff = Math.round((Date.UTC(y, m - 1, d) - Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())) / 86400000);
   $('#dday').innerHTML = diff > 0 ? `${esc(W.groom.name)} ♥ ${esc(W.bride.name)}의 결혼식까지` : diff === 0 ? '오늘, 저희 결혼합니다' : `함께한 지 <b>${-diff}</b>일째`;
   const countEl = $('#count');
   const tick = () => {
-    const ms = target - Date.now();
+    const ms = date.getTime() - Date.now();
     if (ms <= 0) { countEl.hidden = true; return; }
     const s = Math.floor(ms / 1000);
     const parts = [[Math.floor(s / 86400), 'DAYS'], [Math.floor(s / 3600) % 24, 'HOURS'], [Math.floor(s / 60) % 60, 'MIN'], [s % 60, 'SEC']];
@@ -237,27 +260,41 @@
   tick();
   setInterval(tick, 1000);
 
-  /* ---------------- 인트로 ---------------- */
-  const introLines = $('#introLines');
-  introLines.innerHTML = W.intro.map((l) => `<p>${esc(names(l))}</p>`).join('');
-  $$('p', introLines).forEach((p, i) => setTimeout(() => p.classList.add('in'), reduce ? 0 : 900 + i * 1000));
-  setTimeout(() => $('#openBtn').classList.add('in'), reduce ? 0 : 900 + W.intro.length * 1000);
+  /* ---------------- 첫 화면: 일러스트 + 손글씨 ---------------- */
+  const I = W.intro;
+  $('#introArt').innerHTML = I.illustration ? `<img src="${esc(I.illustration)}" alt="두 사람의 일러스트">` : '<div class="ph" aria-hidden="true"></div>';
+  const hand = $('#introHand');
+  const STEP = 1.05;
+  let handTime;
+  if (I.handwriting) {
+    // 같은 그림을 줄 수만큼 겹쳐 두고, 줄마다 왼쪽에서 오른쪽으로 차례로 드러낸다
+    const n = Math.max(1, I.handwritingLines | 0);
+    hand.innerHTML = `<div class="hand-img" role="img" aria-label="${esc(I.lines.map(names).join(' '))}">${Array.from({ length: n }, (_, i) =>
+      `<img src="${esc(I.handwriting)}" alt="" style="--t:${(i * 100) / n}%;--b:${((n - i - 1) * 100) / n}%;--dl:${0.6 + i * STEP}s">`).join('')}</div>`;
+    handTime = 0.6 + n * STEP;
+  } else {
+    hand.innerHTML = `<div class="hand-text">${I.lines.map((l, i) => `<p style="--dl:${0.6 + i * STEP}s">${esc(names(l))}</p>`).join('')}</div>`;
+    handTime = 0.6 + I.lines.length * STEP;
+  }
+  requestAnimationFrame(() => requestAnimationFrame(() => hand.firstElementChild.classList.add('in')));
+  setTimeout(() => $('#openBtn').classList.add('in'), reduce ? 0 : handTime * 1000 + 200);
 
   const audio = W.music ? new Audio(W.music) : null;
   const musicBtn = $('#musicBtn');
   if (audio) {
     audio.loop = true;
-    musicBtn.hidden = false;
     musicBtn.addEventListener('click', () => (audio.paused ? audio.play().catch(() => {}) : audio.pause()));
     audio.addEventListener('play', () => { musicBtn.classList.add('on'); musicBtn.setAttribute('aria-label', '배경 음악 끄기'); });
     audio.addEventListener('pause', () => { musicBtn.classList.remove('on'); musicBtn.setAttribute('aria-label', '배경 음악 켜기'); });
   }
   $('#openBtn').addEventListener('click', () => {
-    $('#intro').classList.add('gone');
-    document.body.classList.remove('locked');
+    const intro = $('#intro');
     window.scrollTo(0, 0);
-    requestAnimationFrame(() => document.body.classList.add('opened'));
-    if (audio) audio.play().catch(() => {});
+    intro.classList.add('opening'); // 손글씨와 버튼이 먼저 사라지고
+    intro.classList.add('gone'); // 이어서 일러스트가 사진으로 녹아든다
+    document.documentElement.classList.remove('locked');
+    setTimeout(() => document.body.classList.add('opened'), reduce ? 0 : 500);
+    if (audio) { musicBtn.hidden = false; audio.play().catch(() => {}); }
   });
 
   /* ---------------- 스크롤 등장 ---------------- */
@@ -267,16 +304,47 @@
   );
   $$('[data-reveal]').forEach((el) => (reduce ? el.classList.add('in') : io.observe(el)));
 
-  /* ---------------- 장면 사진 넘기기 ---------------- */
-  $$('.chapter').forEach((ch) => {
+  /* ---------------- 장면: 하나씩 스르륵 + 사진 자동 넘김 ---------------- */
+  $$('.chapter').forEach((ch, ci) => {
+    const list = shots(W.chapters[ci]);
     const track = $('.reel-track', ch);
+    const cap = $('.reel-cap', ch);
     const dots = $$('.dots button', ch);
-    if (!dots.length) return;
-    track.addEventListener('scroll', () => {
-      const i = Math.round(track.scrollLeft / track.clientWidth);
+    let at = 0;
+    let timer = null;
+    let visible = false;
+    let auto = 0;
+    const mark = (i) => {
+      at = i;
       dots.forEach((dot, j) => dot.classList.toggle('on', i === j));
+      cap.style.opacity = 0;
+      setTimeout(() => { cap.textContent = list[i].cap || ''; cap.style.opacity = 1; }, 200);
+    };
+    const go = (i) => { auto = Date.now() + 800; track.scrollTo({ left: i * track.clientWidth, behavior: 'smooth' }); mark(i); };
+    const run = () => {
+      clearTimeout(timer);
+      if (!visible || reduce || list.length < 2) return;
+      timer = setTimeout(() => { go((at + 1) % list.length); run(); }, 3600);
+    };
+    let idle;
+    track.addEventListener('scroll', () => {
+      if (Date.now() < auto) return;
+      clearTimeout(timer);
+      clearTimeout(idle);
+      idle = setTimeout(() => {
+        const i = Math.round(track.scrollLeft / track.clientWidth);
+        if (i !== at) mark(i);
+        run();
+      }, 180);
     }, { passive: true });
-    dots.forEach((dot, j) => dot.addEventListener('click', () => track.scrollTo({ left: j * track.clientWidth, behavior: 'smooth' })));
+    dots.forEach((dot, j) => dot.addEventListener('click', () => { go(j); run(); }));
+
+    new IntersectionObserver((entries) => entries.forEach((e) => {
+      if (e.isIntersecting && e.intersectionRatio > 0.25) ch.classList.add('in');
+      visible = e.intersectionRatio > 0.4;
+      run();
+    }), { threshold: [0, 0.25, 0.4, 0.7] }).observe(ch);
+    if (reduce) ch.classList.add('in');
   });
 
   /* ---------------- 갤러리 ---------------- */
@@ -303,6 +371,51 @@
   $('#galNext').addEventListener('click', () => galGo(1));
   galUpdate();
 
+  /* ---------------- 계좌 탭 ---------------- */
+  const tabs = $$('.tabs button');
+  tabs.forEach((t) => t.addEventListener('click', () => {
+    tabs.forEach((o) => {
+      const on = o === t;
+      o.setAttribute('aria-selected', on);
+      $(`#${o.getAttribute('aria-controls')}`).hidden = !on;
+    });
+  }));
+
+  /* ---------------- 엔딩 크레딧 ---------------- */
+  const footer = $('#footer');
+  const replay = () => { footer.classList.remove('rolling'); void footer.offsetWidth; footer.classList.add('rolling'); };
+  new IntersectionObserver((entries, obs) => entries.forEach((e) => {
+    if (e.isIntersecting) { footer.classList.add('rolling'); obs.disconnect(); }
+  }), { threshold: 0.35 }).observe($('#credits'));
+  $('#credits').addEventListener('click', replay);
+  $('#credits').addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); replay(); } });
+
+  /* ---------------- 누르는 곳마다 나뭇잎 ---------------- */
+  const leafLayer = Object.assign(document.createElement('div'), { className: 'leaf-layer' });
+  leafLayer.setAttribute('aria-hidden', 'true');
+  document.body.append(leafLayer);
+  const rand = (a, b) => a + Math.random() * (b - a);
+  document.addEventListener('click', (e) => {
+    if (reduce || !lb.hidden || !e.isTrusted) return;
+    const dark = !!document.elementFromPoint(e.clientX, e.clientY)?.closest('.forest');
+    for (let i = 0; i < 7; i++) {
+      const leaf = document.createElement('i');
+      const size = rand(9, 16);
+      leaf.style.cssText = `left:${e.clientX}px;top:${e.clientY}px;width:${size}px;height:${size}px;background:${dark ? (i % 3 ? '#B9CBA8' : '#8FA882') : (i % 3 ? '#4F6B47' : '#8FA882')}`;
+      leafLayer.append(leaf);
+      const dx = rand(-70, 70);
+      const up = rand(30, 80);
+      const fall = rand(140, 260);
+      const spin = rand(-260, 260);
+      leaf.animate([
+        { transform: 'translate(-50%, -50%) scale(.2) rotate(0deg)', opacity: 0 },
+        { transform: `translate(calc(-50% + ${dx * 0.6}px), calc(-50% - ${up}px)) scale(1) rotate(${spin * 0.3}deg)`, opacity: 0.95, offset: 0.18 },
+        { transform: `translate(calc(-50% + ${dx + rand(-20, 20)}px), calc(-50% + ${fall * 0.45}px)) rotate(${spin * 0.65}deg)`, opacity: 0.85, offset: 0.6 },
+        { transform: `translate(calc(-50% + ${dx * 0.7}px), calc(-50% + ${fall}px)) rotate(${spin}deg)`, opacity: 0 },
+      ], { duration: rand(2000, 3000), easing: 'cubic-bezier(.25,.6,.4,1)' }).onfinish = () => leaf.remove();
+    }
+  });
+
   /* ---------------- 복사 / 공유 ---------------- */
   let toastTimer;
   const toast = (msg) => {
@@ -322,10 +435,18 @@
   };
   document.addEventListener('click', async (e) => {
     const b = e.target.closest('[data-copy]');
-    if (b) toast((await copy(b.dataset.copy)) ? b.dataset.msg : '복사하지 못했어요');
+    if (!b) return;
+    const ok = await copy(b.dataset.copy);
+    if (b.classList.contains('copy-btn') && ok) {
+      const label = $('span', b);
+      b.classList.add('done');
+      label.textContent = '복사됨';
+      setTimeout(() => { b.classList.remove('done'); label.textContent = '복사'; }, 1600);
+    }
+    toast(ok ? b.dataset.msg : '복사하지 못했어요');
   });
   $('#shareBtn').addEventListener('click', async () => {
-    const data = { title: document.title, text: `${y}. ${pad(m)}. ${pad(d)} ${timeKo} · ${W.venue.name}`, url: location.href.split('#')[0] };
+    const data = { title: document.title, text: `${dateDots} ${timeKo} · ${W.venue.name}`, url: location.href.split('#')[0] };
     if (navigator.share) { try { await navigator.share(data); return; } catch (err) { if (err.name === 'AbortError') return; } }
     toast((await copy(data.url)) ? '링크를 복사했어요' : '복사하지 못했어요');
   });
@@ -339,8 +460,8 @@
     stage.innerHTML = photo(gallery[cur], `갤러리 사진 ${cur + 1}`);
     $('.lb-count', lb).textContent = `${cur + 1} / ${gallery.length}`;
   };
-  const close = () => { lb.hidden = true; document.body.style.overflow = ''; };
-  slides.forEach((b) => b.addEventListener('click', () => { show(+b.dataset.idx); lb.hidden = false; document.body.style.overflow = 'hidden'; }));
+  const close = () => { lb.hidden = true; document.documentElement.classList.remove('locked'); };
+  slides.forEach((b) => b.addEventListener('click', () => { show(+b.dataset.idx); lb.hidden = false; document.documentElement.classList.add('locked'); }));
   $('.lb-close', lb).addEventListener('click', close);
   $('.prev', lb).addEventListener('click', () => show(cur - 1));
   $('.next', lb).addEventListener('click', () => show(cur + 1));
