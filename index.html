@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>모바일 청첩장</title>
+  <meta name="claude:search" content="여름 숲을 콘셉트로 한 모바일 청첩장입니다. 손글씨 인사로 시작해 사진 위에 큰 날짜와 캐릭터가 얹힌 표지, 깊은 초록 배경의 인사말과 장면별 이야기, 티켓 모양 날짜 카드와 달력, 크게 넘겨보는 사진 갤러리, 오시는 길과 안내, 계좌번호 복사로 이어집니다. 하얀 종이와 숲 초록이 번갈아 나오고 섹션 사이는 나무 실루엣으로 이어지는 웨딩 초대장입니다.">
+  <meta name="description" content="2027년 7월 17일, 저희 결혼합니다.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="모바일 청첩장">
+  <meta property="og:description" content="2027년 7월 17일, 저희 결혼합니다.">
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;500&family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&family=Noto+Sans+KR:wght@300;400;500&family=Nanum+Myeongjo:wght@400;700&family=Nanum+Pen+Script&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="locked">
+  <!-- 첫 화면: 손글씨 인사 -->
+  <div id="intro">
+    <svg class="sprig" viewBox="0 0 120 60" aria-hidden="true">
+      <path d="M10 50 C40 44 70 30 110 10" />
+      <path d="M34 44 C30 34 34 26 42 22 C44 32 40 40 34 44Z" />
+      <path d="M52 37 C52 27 58 20 66 18 C66 28 60 34 52 37Z" />
+      <path d="M72 28 C74 19 81 13 90 12 C88 21 81 26 72 28Z" />
+      <path d="M40 46 C48 50 56 50 62 44 C54 40 46 42 40 46Z" />
+      <path d="M62 36 C70 40 78 38 84 31 C76 28 68 30 62 36Z" />
+    </svg>
+    <div class="intro-lines" id="introLines"></div>
+    <button type="button" class="intro-btn" id="openBtn">청첩장 열기</button>
+  </div>
+
+  <button type="button" id="musicBtn" class="music-btn" aria-label="배경 음악 켜기" hidden>
+    <span class="bars"><i></i><i></i><i></i></span>
+  </button>
+
+  <main id="app"></main>
+
+  <div id="lightbox" class="lightbox" hidden>
+    <button type="button" class="lb-close" aria-label="닫기">&times;</button>
+    <button type="button" class="lb-nav prev" aria-label="이전 사진">&#8249;</button>
+    <div class="lb-stage"></div>
+    <button type="button" class="lb-nav next" aria-label="다음 사진">&#8250;</button>
+    <p class="lb-count"></p>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="config.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
