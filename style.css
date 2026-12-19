@@ -150,8 +150,6 @@ body.opened .cv-anim { opacity: 1; transform: none; }
 /* ================= 공통 ================= */
 /* 섹션마다 최소 한 화면 높이, 내용은 세로 가운데 */
 .sec, #gallery, #footer { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; }
-/* 펼치는 내용이 있는 섹션은 위에서부터 쌓고, 위 여백은 스크립트가 접힌 상태 기준 가운데로 맞춘다 */
-#info { justify-content: flex-start; padding-top: max(110px, 16svh); }
 .sec { padding: 110px 9%; }
 .sec > * { width: 100%; }
 .sec > * { max-width: var(--col); margin-inline: auto; }
@@ -446,7 +444,9 @@ body.opened .cv-anim { opacity: 1; transform: none; }
 .leaf-layer { position: fixed; inset: 0; z-index: 45; pointer-events: none; overflow: hidden; }
 .leaf-layer i { position: absolute; border-radius: 0 80% 0 80%; will-change: transform, opacity; }
 
-@media (min-width: 960px) { #info > * { max-width: 560px; } }
+/* 안내 섹션: 아래쪽은 다음 섹션의 나무 실루엣이 덮으므로, 그만큼 아래 여백을 더 줘서 보이는 영역의 가운데에 오게 */
+#info { padding-bottom: calc(110px + 55px); }
+@media (min-width: 960px) { #info { padding-bottom: calc(150px + 79px); } #info > * { max-width: 560px; } }
 
 /* 안내 말씀: 예식 안내 + 마음 전하실 곳 */
 .info-group + .info-group { margin-top: 54px; }
