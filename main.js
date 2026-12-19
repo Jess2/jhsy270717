@@ -130,7 +130,7 @@
     <h2 class="title" data-reveal>그날, 이곳에서</h2>
     <div class="ticket" data-reveal style="--d:.1s">
       <div class="tk-main">
-        <div class="tk-head"><span>WEDDING TICKET</span><span>NO. ${pad(m)}${pad(d)}</span></div>
+        <div class="tk-head"><span>WEDDING TICKET</span><span>NO. ${String(y).slice(-2)}${pad(m)}${pad(d)}</span></div>
         <dl class="tk-rows">
           <div><dt>DATE</dt><dd><b>${dateDots}.</b><small>${esc(dowKo)}</small></dd></div>
           <div><dt>TIME</dt><dd><b>${hour < 12 ? '오전' : '오후'} ${hour % 12 || 12}:${pad(minute)}</b></dd></div>
