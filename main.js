@@ -393,11 +393,15 @@
   /* ---------------- 엔딩 크레딧 ---------------- */
   const footer = $('#footer');
   const replay = () => { footer.classList.remove('rolling'); void footer.offsetWidth; footer.classList.add('rolling'); };
-  // 화면에 들어올 때마다 처음부터 다시 재생
+  // 크레딧이 화면 안쪽까지 충분히 올라왔을 때 시작하고,
+  // 화면 밖으로 완전히 벗어나면 되감아 두었다가 다시 오면 처음부터 재생
+  let rolled = false;
   new IntersectionObserver((entries) => entries.forEach((e) => {
-    if (e.isIntersecting) replay();
-    else footer.classList.remove('rolling');
-  }), { threshold: 0.35 }).observe($('#credits'));
+    if (e.isIntersecting && !rolled) { rolled = true; replay(); }
+  }), { threshold: 1, rootMargin: '0px 0px -18% 0px' }).observe($('#credits'));
+  new IntersectionObserver((entries) => entries.forEach((e) => {
+    if (!e.isIntersecting) { rolled = false; footer.classList.remove('rolling'); }
+  }), { threshold: 0 }).observe($('#credits'));
   $('#credits').addEventListener('click', replay);
   $('#credits').addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); replay(); } });
 
