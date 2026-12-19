@@ -125,7 +125,7 @@
     cells.push(`<span${cls ? ` class="${cls}"` : ''}>${day}</span>`);
   }
   html.push(`
-  <section id="date" class="sec cream">
+  <section id="date" class="sec cream center">
     <p class="label" data-reveal>THE DAY</p>
     <h2 class="title" data-reveal>그날, 이곳에서</h2>
     <div class="ticket" data-reveal style="--d:.1s">
@@ -181,41 +181,40 @@
         <div class="ways">${W.transport.map((t) => `<div class="way"><h4>${esc(t.title)}</h4><div>${t.lines.map(esc).join('<br>')}</div></div>`).join('')}</div>
       </div>
     </div>
-    <div class="guide">
-      <p class="label" data-reveal>GUIDE</p>
-      <div class="acc" data-reveal style="--d:.1s">
-        ${W.guide.map((g) => `<details><summary>${esc(g.title)}</summary><div class="body"><p>${g.body.map(esc).join('<br>')}</p></div></details>`).join('')}
-      </div>
+  </section>`);
+
+  // 예식 안내
+  html.push(`
+  <section id="guide" class="sec cream">
+    <p class="label" data-reveal>GUIDE</p>
+    <h2 class="title" data-reveal>예식 안내</h2>
+    <div class="acc" data-reveal style="--d:.1s">
+      ${W.guide.map((g) => `<details><summary>${esc(g.title)}</summary><div class="body"><p>${g.body.map(esc).join('<br>')}</p></div></details>`).join('')}
     </div>
   </section>`);
 
-  // 마음 전하실 곳: 탭 + 카드
+  // 마음 전하실 곳: 신랑 측 / 신부 측을 눌러 펼치기
   const copyIcon = '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="8.5" height="8.5" rx="1.5"/><path d="M3 10.5V3.8C3 3.4 3.4 3 3.8 3h6.7"/></svg>';
-  const cards = (list) => list.map((a) => `<div class="card">
-      <div>
-        <p class="who"><span class="role">${esc(a.role)}</span>${esc(a.name)}</p>
-        <p class="bank">${esc(a.bank)}</p>
-        <p class="no">${esc(a.number)}</p>
-      </div>
-      <div class="acts">
-        <button type="button" class="copy-btn" data-copy="${esc(`${a.bank} ${a.number}`)}" data-msg="계좌번호를 복사했어요">${copyIcon}<span>복사</span></button>
-        ${a.kakaopay ? `<a class="pay" href="${esc(a.kakaopay)}" target="_blank" rel="noopener">카카오페이</a>` : ''}
-      </div>
-    </div>`).join('');
+  const rows = (list) => list.map((a) => `<div class="acct-row">
+          <p class="who"><span class="role">${esc(a.role)}</span><span class="nm">${esc(a.name)}</span></p>
+          <div class="acct-box">
+            <span class="num"><span class="bank">${esc(a.bank)}</span>${esc(a.number)}</span>
+            <button type="button" class="copy-btn" data-copy="${esc(`${a.bank} ${a.number}`)}" data-msg="계좌번호를 복사했어요">${copyIcon}<span>복사</span></button>
+          </div>
+          ${a.kakaopay ? `<a class="pay" href="${esc(a.kakaopay)}" target="_blank" rel="noopener">카카오페이로 보내기</a>` : ''}
+        </div>`).join('');
+  const group = (label, en, list) => `<details>
+        <summary><b>${label}</b><small>${en}</small><i aria-hidden="true"></i></summary>
+        <div class="acct-body">${rows(list)}</div>
+      </details>`;
   html.push(`
-  <section id="account" class="sec cream">
+  <section id="account" class="sec">
     <p class="label" data-reveal>WITH LOVE</p>
     <h2 class="title" data-reveal>마음 전하실 곳</h2>
     <p class="love-msg" data-reveal style="--d:.1s">참석이 어려우신 분들을 위해 계좌번호를 남겨 둡니다.<br>너그러운 마음으로 양해 부탁드립니다.</p>
-    <div data-reveal style="--d:.2s">
-      <div class="tabs" role="tablist">
-        <button type="button" role="tab" id="tab-groom" aria-controls="side-groom" aria-selected="true">신랑 측</button>
-        <button type="button" role="tab" id="tab-bride" aria-controls="side-bride" aria-selected="false">신부 측</button>
-      </div>
-      <div class="acct-wrap">
-        <div class="side" id="side-groom" role="tabpanel" aria-labelledby="tab-groom"><p class="side-title">GROOM</p><div class="cards">${cards(W.accounts.groom)}</div></div>
-        <div class="side" id="side-bride" role="tabpanel" aria-labelledby="tab-bride" hidden><p class="side-title">BRIDE</p><div class="cards">${cards(W.accounts.bride)}</div></div>
-      </div>
+    <div class="acct" data-reveal style="--d:.2s">
+      ${group('신랑 측', 'GROOM', W.accounts.groom)}
+      ${group('신부 측', 'BRIDE', W.accounts.bride)}
     </div>
   </section>`);
 
@@ -372,21 +371,32 @@
   $('#galNext').addEventListener('click', () => galGo(1));
   galUpdate();
 
-  /* ---------------- 계좌 탭 ---------------- */
-  const tabs = $$('.tabs button');
-  tabs.forEach((t) => t.addEventListener('click', () => {
-    tabs.forEach((o) => {
-      const on = o === t;
-      o.setAttribute('aria-selected', on);
-      $(`#${o.getAttribute('aria-controls')}`).hidden = !on;
+  /* ---------------- 계좌 펼치기 ---------------- */
+  $$('.acct details').forEach((d) => {
+    const body = $('.acct-body', d);
+    let anim;
+    $('summary', d).addEventListener('click', (e) => {
+      e.preventDefault();
+      if (anim) anim.cancel();
+      const opening = !d.open;
+      if (reduce) { d.open = opening; return; }
+      if (opening) d.open = true;
+      const h = body.scrollHeight;
+      anim = body.animate(
+        opening ? [{ height: '0px', opacity: 0 }, { height: `${h}px`, opacity: 1 }] : [{ height: `${h}px`, opacity: 1 }, { height: '0px', opacity: 0 }],
+        { duration: opening ? 480 : 360, easing: 'cubic-bezier(.3,.7,.2,1)' },
+      );
+      anim.onfinish = () => { anim = null; if (!opening) d.open = false; };
     });
-  }));
+  });
 
   /* ---------------- 엔딩 크레딧 ---------------- */
   const footer = $('#footer');
   const replay = () => { footer.classList.remove('rolling'); void footer.offsetWidth; footer.classList.add('rolling'); };
-  new IntersectionObserver((entries, obs) => entries.forEach((e) => {
-    if (e.isIntersecting) { footer.classList.add('rolling'); obs.disconnect(); }
+  // 화면에 들어올 때마다 처음부터 다시 재생
+  new IntersectionObserver((entries) => entries.forEach((e) => {
+    if (e.isIntersecting) replay();
+    else footer.classList.remove('rolling');
   }), { threshold: 0.35 }).observe($('#credits'));
   $('#credits').addEventListener('click', replay);
   $('#credits').addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); replay(); } });
@@ -399,14 +409,6 @@
   document.addEventListener('click', (e) => {
     if (reduce || !lb.hidden || !e.isTrusted) return;
     const dark = !!document.elementFromPoint(e.clientX, e.clientY)?.closest('.forest');
-    // 물결처럼 번지는 옅은 원
-    const ring = document.createElement('b');
-    ring.style.cssText = `left:${e.clientX}px;top:${e.clientY}px;border-color:${dark ? 'rgba(185,203,168,.5)' : 'rgba(79,107,71,.35)'}`;
-    leafLayer.append(ring);
-    ring.animate([
-      { transform: 'translate(-50%, -50%) scale(.2)', opacity: 0.9 },
-      { transform: 'translate(-50%, -50%) scale(1)', opacity: 0 },
-    ], { duration: 1400, easing: 'cubic-bezier(.2,.7,.3,1)' }).onfinish = () => ring.remove();
     // 바람에 실려 천천히 내려앉는 잎 몇 장
     const n = Math.round(rand(2, 4));
     for (let i = 0; i < n; i++) {
