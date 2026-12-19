@@ -235,11 +235,12 @@ body.opened .cv-anim { opacity: 1; transform: none; }
 .ticket { position: relative; background: #fff; box-shadow: 0 18px 40px rgba(60,58,50,.1); display: grid; }
 .tk-main { padding: 28px 28px 30px; display: flex; flex-direction: column; }
 .tk-head { display: flex; justify-content: space-between; font: 500 10px/1 var(--en); letter-spacing: .26em; color: var(--acc); }
-.tk-date { font: 400 clamp(46px, 13vw, 58px)/1 var(--it); letter-spacing: .04em; color: var(--forest); margin-top: 30px; font-variant-numeric: lining-nums; }
-.tk-sub { font: 400 10.5px/1 var(--en); letter-spacing: .2em; color: var(--soft); margin-top: 14px; text-transform: uppercase; }
-.tk-dl { display: grid; grid-template-columns: 50px 1fr; row-gap: 10px; margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 13.5px; }
-.tk-dl dt { font: 500 10px/2.2 var(--en); letter-spacing: .16em; color: var(--faint); }
-.tk-dl dd { font-weight: 400; word-break: keep-all; }
+.tk-rows { margin-top: 30px; display: grid; row-gap: 22px; }
+.tk-rows > div { display: grid; grid-template-columns: 62px 1fr; align-items: baseline; }
+.tk-rows dt { font: 500 10px/1 var(--en); letter-spacing: .2em; color: var(--faint); }
+.tk-rows dd { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; word-break: keep-all; }
+.tk-rows b { font: 700 21px/1.3 var(--it); letter-spacing: .02em; color: var(--forest); font-variant-numeric: lining-nums; }
+.tk-rows small { font-size: 13px; color: var(--acc); }
 .tk-cut { position: relative; border-top: 1.5px dashed var(--line); margin: 0 16px; }
 .tk-cut::before, .tk-cut::after { content: ""; position: absolute; top: -12px; width: 22px; height: 22px; border-radius: 50%; background: var(--paper); box-shadow: inset 0 0 6px rgba(60,58,50,.06); }
 .tk-cut::before { left: -28px; }
@@ -411,11 +412,9 @@ body.opened .cv-anim { opacity: 1; transform: none; }
   #date > .ticket, #date > .label, #date > .title { max-width: 960px; }
   #date > .ticket { grid-template-columns: minmax(0, 1.1fr) auto minmax(0, 1fr); }
   .tk-main { padding: 40px 44px; }
-  .tk-head { padding-bottom: 18px; border-bottom: 1px solid var(--line); }
-  .tk-date { margin-top: auto; }
-  .tk-dl { margin-top: auto; }
-  .tk-sub { margin-bottom: 36px; }
-  .tk-date { font-size: 72px; }
+  .tk-rows { margin: auto 0; row-gap: 30px; }
+  .tk-rows > div { grid-template-columns: 80px 1fr; }
+  .tk-rows b { font-size: 26px; }
   .tk-cut { border-top: 0; border-left: 1.5px dashed var(--line); margin: 16px 0; }
   .tk-cut::before, .tk-cut::after { left: -12px; right: auto; }
   .tk-cut::before { top: -28px; }

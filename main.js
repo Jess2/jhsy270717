@@ -129,11 +129,10 @@
     <div class="ticket" data-reveal style="--d:.1s">
       <div class="tk-main">
         <div class="tk-head"><span>WEDDING TICKET</span><span>NO. ${pad(m)}${pad(d)}</span></div>
-        <p class="tk-date">${mmdd}</p>
-        <p class="tk-sub">${y} · ${esc(dowEn)} · ${timeEn}</p>
-        <dl class="tk-dl">
-          <dt>DATE</dt><dd>${y}년 ${m}월 ${d}일 ${esc(dowKo)} ${timeKo}</dd>
-          <dt>PLACE</dt><dd>${esc(W.venue.name)}${W.venue.hall ? ` ${esc(W.venue.hall)}` : ''}</dd>
+        <dl class="tk-rows">
+          <div><dt>DATE</dt><dd><b>${dateDots}.</b><small>${esc(dowKo)}</small></dd></div>
+          <div><dt>TIME</dt><dd><b>${hour < 12 ? '오전' : '오후'} ${hour % 12 || 12}:${pad(minute)}</b></dd></div>
+          <div><dt>PLACE</dt><dd><b>${esc(W.venue.name)}</b>${W.venue.hall ? `<small>${esc(W.venue.hall)}</small>` : ''}</dd></div>
         </dl>
       </div>
       <div class="tk-cut" aria-hidden="true"></div>
