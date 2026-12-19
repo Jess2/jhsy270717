@@ -411,7 +411,10 @@ body.opened .cv-anim { opacity: 1; transform: none; }
   #date > .ticket, #date > .label, #date > .title { max-width: 960px; }
   #date > .ticket { grid-template-columns: minmax(0, 1.1fr) auto minmax(0, 1fr); }
   .tk-main { padding: 40px 44px; }
-  .tk-main { justify-content: center; }
+  .tk-head { padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+  .tk-date { margin-top: auto; }
+  .tk-dl { margin-top: auto; }
+  .tk-sub { margin-bottom: 36px; }
   .tk-date { font-size: 72px; }
   .tk-cut { border-top: 0; border-left: 1.5px dashed var(--line); margin: 16px 0; }
   .tk-cut::before, .tk-cut::after { left: -12px; right: auto; }
