@@ -39,7 +39,7 @@
       <h1 class="cv-names cv-anim" style="--d:1.1s">${esc(W.groom.name)}<i>and</i>${esc(W.bride.name)}</h1>
       <p class="cv-where cv-anim" style="--d:1.3s">${esc(W.venue.name)}${W.venue.hall ? ` ${esc(W.venue.hall)}` : ''}</p>
     </div>
-    <span class="cv-cue cv-anim" style="--d:1.8s" aria-hidden="true">SCROLL<i></i></span>
+    <button type="button" class="cv-cue cv-anim" style="--d:1.8s" aria-label="아래로 이동">SCROLL<i></i></button>
   </section>`);
 
   // 인사말: 밤의 숲, 떨어지는 잎
@@ -449,6 +449,11 @@
     const data = { title: document.title, text: `${dateDots} ${timeKo} · ${W.venue.name}`, url: location.href.split('#')[0] };
     if (navigator.share) { try { await navigator.share(data); return; } catch (err) { if (err.name === 'AbortError') return; } }
     toast((await copy(data.url)) ? '링크를 복사했어요' : '복사하지 못했어요');
+  });
+
+  $('.cv-cue').addEventListener('click', () => {
+    const next = $('#cover').nextElementSibling;
+    if (next) window.scrollTo({ top: next.getBoundingClientRect().top + scrollY, behavior: reduce ? 'auto' : 'smooth' });
   });
 
   /* ---------------- 크게 보기 ---------------- */
