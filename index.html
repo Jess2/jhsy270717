@@ -21,6 +21,19 @@
   <meta name="theme-color" content="#FFFFFF">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <script>
+    (function () {
+      var root = document.documentElement, w = 0;
+      var desktop = matchMedia('(hover: hover) and (pointer: fine)').matches;
+      function set() {
+        if (!innerHeight || (!desktop && innerWidth === w)) return;
+        w = innerWidth;
+        root.style.setProperty('--vh', innerHeight / 100 + 'px');
+      }
+      set();
+      addEventListener('resize', set);
+    })();
+  </script>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;500&family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@300;400;500&family=Nanum+Pen+Script&display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
