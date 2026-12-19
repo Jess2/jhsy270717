@@ -453,8 +453,30 @@
 
   $('.cv-cue').addEventListener('click', () => {
     const next = $('#cover').nextElementSibling;
-    if (next) window.scrollTo({ top: next.getBoundingClientRect().top + scrollY, behavior: reduce ? 'auto' : 'smooth' });
+    if (next) slowScroll(next.getBoundingClientRect().top + scrollY, 1600);
   });
+  function slowScroll(to, dur) {
+    const from = scrollY, dist = to - from;
+    if (reduce || !dist) return window.scrollTo(0, to);
+    const root = document.documentElement, prev = root.style.scrollBehavior;
+    root.style.scrollBehavior = 'auto';
+    let start = null, stop = false;
+    const cancel = () => { stop = true; };
+    const opts = { passive: true, once: true };
+    ['wheel', 'touchstart', 'keydown'].forEach((t) => addEventListener(t, cancel, opts));
+    const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+    const step = (now) => {
+      if (start === null) start = now;
+      const t = Math.min((now - start) / dur, 1);
+      if (!stop) window.scrollTo(0, from + dist * ease(t));
+      if (t < 1 && !stop) requestAnimationFrame(step);
+      else {
+        root.style.scrollBehavior = prev;
+        ['wheel', 'touchstart', 'keydown'].forEach((t2) => removeEventListener(t2, cancel, opts));
+      }
+    };
+    requestAnimationFrame(step);
+  }
 
   /* ---------------- 크게 보기 ---------------- */
   const lb = $('#lightbox');
