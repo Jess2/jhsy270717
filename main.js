@@ -51,7 +51,6 @@
 
   // 인사말: 밤의 숲, 떨어지는 잎
   const leaves = Array.from({ length: 9 }, (_, i) => `<i style="left:${8 + i * 10.5}%;--t:${11 + (i % 4) * 3}s;--dl:${(i * 1.7) % 9}s;transform:scale(${0.7 + (i % 3) * 0.25})"></i>`).join('');
-  const parent = (p) => `<p><span>${esc(p.father)} · ${esc(p.mother)}</span><small>의 ${esc(p.relation)}</small><b>${esc(p.name)}</b></p>`;
   html.push(`
   <section id="greeting" class="sec center forest">
     <div class="leaves" aria-hidden="true">${leaves}</div>
@@ -59,41 +58,19 @@
       <p class="label" data-reveal>INVITATION</p>
       <h2 class="title" data-reveal>소중한 분들을 초대합니다</h2>
       <div class="greet">${W.greeting.map((p, i) => `<p data-reveal style="--d:${0.1 + i * 0.12}s">${p.map(esc).join('<br>')}</p>`).join('')}</div>
-      <div class="parents" data-reveal style="--d:.35s">${parent(W.groom)}${parent(W.bride)}</div>
     </div>
   </section>`);
 
-  // 날짜: 티켓
-  const first = new Date(Date.UTC(y, m - 1, 1)).getUTCDay();
-  const last = new Date(Date.UTC(y, m, 0)).getUTCDate();
-  const cells = ['S', 'M', 'T', 'W', 'T', 'F', 'S'].map((w, i) => `<span class="dow${i ? '' : ' sun'}">${w}</span>`);
-  for (let i = 0; i < first; i++) cells.push('<span></span>');
-  for (let day = 1; day <= last; day++) {
-    const cls = [(first + day - 1) % 7 === 0 ? 'sun' : '', day === d ? 'on' : ''].join(' ').trim();
-    cells.push(`<span${cls ? ` class="${cls}"` : ''}>${day}</span>`);
-  }
+  // 신랑 · 신부
+  const person = (p, label) => `<div class="person" data-reveal>
+      <p class="p-label">${label}</p>
+      <p class="p-name">${esc(p.name)}</p>
+      <p class="p-par">${esc(p.father)} · ${esc(p.mother)}<small>의 ${esc(p.relation)}</small></p>
+    </div>`;
   html.push(`
-  <section id="date" class="sec">
-    <p class="label" data-reveal>THE DAY</p>
-    <h2 class="title" data-reveal>그날, 이곳에서</h2>
-    <div class="ticket" data-reveal style="--d:.1s">
-      <div class="tk-main">
-        <div class="tk-head"><span>WEDDING TICKET</span><span>NO. ${pad(m)}${pad(d)}</span></div>
-        <p class="tk-date">${mmdd}</p>
-        <p class="tk-sub">${y} · ${esc(dowEn)} · ${timeEn}</p>
-        <dl class="tk-dl">
-          <dt>DATE</dt><dd>${y}년 ${m}월 ${d}일 ${esc(dowKo)} ${timeKo}</dd>
-          <dt>PLACE</dt><dd>${esc(W.venue.name)}${W.venue.hall ? ` ${esc(W.venue.hall)}` : ''}</dd>
-        </dl>
-      </div>
-      <div class="tk-cut" aria-hidden="true"></div>
-      <div class="tk-cal">
-        <p class="cal-title">${monthEn} ${y}</p>
-        <div class="cal" aria-label="${y}년 ${m}월 달력">${cells.join('')}</div>
-        <p class="dday" id="dday"></p>
-        <div class="count" id="count" aria-hidden="true"></div>
-      </div>
-    </div>
+  <section id="people" class="sec center">
+    <p class="label" data-reveal>GROOM &amp; BRIDE</p>
+    <div class="people">${person(W.groom, 'GROOM')}<span class="amp" aria-hidden="true">&amp;</span>${person(W.bride, 'BRIDE')}</div>
   </section>`);
 
   // 장면별 이야기: 밤의 숲
@@ -136,6 +113,39 @@
           <button type="button" id="galPrev" aria-label="이전 사진">&#8249;</button>
           <button type="button" id="galNext" aria-label="다음 사진">&#8250;</button>
         </div>
+      </div>
+    </div>
+  </section>`);
+
+  // 날짜: 티켓
+  const first = new Date(Date.UTC(y, m - 1, 1)).getUTCDay();
+  const last = new Date(Date.UTC(y, m, 0)).getUTCDate();
+  const cells = ['S', 'M', 'T', 'W', 'T', 'F', 'S'].map((w, i) => `<span class="dow${i ? '' : ' sun'}">${w}</span>`);
+  for (let i = 0; i < first; i++) cells.push('<span></span>');
+  for (let day = 1; day <= last; day++) {
+    const cls = [(first + day - 1) % 7 === 0 ? 'sun' : '', day === d ? 'on' : ''].join(' ').trim();
+    cells.push(`<span${cls ? ` class="${cls}"` : ''}>${day}</span>`);
+  }
+  html.push(`
+  <section id="date" class="sec">
+    <p class="label" data-reveal>THE DAY</p>
+    <h2 class="title" data-reveal>그날, 이곳에서</h2>
+    <div class="ticket" data-reveal style="--d:.1s">
+      <div class="tk-main">
+        <div class="tk-head"><span>WEDDING TICKET</span><span>NO. ${pad(m)}${pad(d)}</span></div>
+        <p class="tk-date">${mmdd}</p>
+        <p class="tk-sub">${y} · ${esc(dowEn)} · ${timeEn}</p>
+        <dl class="tk-dl">
+          <dt>DATE</dt><dd>${y}년 ${m}월 ${d}일 ${esc(dowKo)} ${timeKo}</dd>
+          <dt>PLACE</dt><dd>${esc(W.venue.name)}${W.venue.hall ? ` ${esc(W.venue.hall)}` : ''}</dd>
+        </dl>
+      </div>
+      <div class="tk-cut" aria-hidden="true"></div>
+      <div class="tk-cal">
+        <p class="cal-title">${monthEn} ${y}</p>
+        <div class="cal" aria-label="${y}년 ${m}월 달력">${cells.join('')}</div>
+        <p class="dday" id="dday"></p>
+        <div class="count" id="count" aria-hidden="true"></div>
       </div>
     </div>
   </section>`);

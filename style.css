@@ -175,13 +175,17 @@ body.opened .cv-date span:nth-child(5) { transition-delay: .32s; }
 #greeting .inner { position: relative; z-index: 1; }
 .greet p { font: 400 15px/2.15 var(--serif); color: var(--on-soft); }
 .greet p + p { margin-top: 26px; }
-.parents { margin: 56px auto 0; display: grid; gap: 14px; justify-content: center; }
-.parents p { display: flex; align-items: baseline; justify-content: center; gap: 8px; font-size: 14px; color: var(--on-soft); }
-.parents b { font: 700 18px var(--serif); color: var(--on); margin-left: 4px; }
-.parents small { font-size: 12px; }
+
+/* ================= 신랑 · 신부 ================= */
+#people { padding: 150px 9% 150px; }
+.people { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 4px; margin-top: 34px; }
+.amp { font: italic 400 34px/1 var(--it); color: var(--sage); }
+.p-label { font: 500 10px/1 var(--en); letter-spacing: .28em; color: var(--acc); }
+.p-name { font: 700 24px/1.4 var(--serif); letter-spacing: .08em; margin-top: 12px; }
+.p-par { font-size: 13px; color: var(--soft); margin-top: 8px; line-height: 1.6; }
+.p-par small { display: block; font-size: 12px; color: var(--faint); }
 
 /* ================= 날짜 티켓 ================= */
-#date { padding-top: 140px; }
 .ticket { position: relative; background: #fff; box-shadow: 0 18px 40px rgba(60,58,50,.1); display: grid; }
 .tk-main { padding: 28px 28px 30px; }
 .tk-head { display: flex; justify-content: space-between; font: 500 10px/1 var(--en); letter-spacing: .26em; color: var(--acc); }
@@ -349,7 +353,11 @@ body.opened .cv-date span:nth-child(5) { transition-delay: .32s; }
   #greeting { padding: 190px 8% 200px; }
 
   /* 티켓: 가로형 */
-  #date { padding-top: 200px; }
+  #people { padding: 200px 8%; }
+  #people > .people { max-width: 760px; }
+  .p-name { font-size: 32px; }
+  .p-par { font-size: 15px; }
+  .amp { font-size: 48px; }
   #date > .ticket { max-width: 960px; grid-template-columns: minmax(0, 1.1fr) auto minmax(0, 1fr); }
   #date > .label, #date > .title { max-width: 960px; }
   .tk-main { padding: 40px 44px; }
