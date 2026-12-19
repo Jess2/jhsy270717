@@ -23,7 +23,6 @@
   const timeEn = `${hour % 12 || 12}:${pad(minute)} ${hour < 12 ? 'AM' : 'PM'}`;
   const timeKo = `${hour < 12 ? '오전' : '오후'} ${hour % 12 || 12}시${minute ? ` ${minute}분` : ''}`;
   const mmdd = `${pad(m)}.${pad(d)}`;
-  const monthEn = new Intl.DateTimeFormat('en-US', { ...KST, month: 'long' }).format(date).toUpperCase();
   const dateDots = `${y}. ${pad(m)}. ${pad(d)}`;
 
   /* ---------------- 그리기 ---------------- */
@@ -139,7 +138,7 @@
       </div>
       <div class="tk-cut" aria-hidden="true"></div>
       <div class="tk-cal">
-        <p class="cal-title">${monthEn} ${y}</p>
+        <p class="cal-title">${y}년 ${m}월</p>
         <div class="cal" aria-label="${y}년 ${m}월 달력">${cells.join('')}</div>
         <p class="dday" id="dday"></p>
         <div class="count" id="count" aria-hidden="true"></div>
