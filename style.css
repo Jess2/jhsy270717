@@ -150,7 +150,7 @@ body.opened .cv-anim { opacity: 1; transform: none; }
 /* ================= 공통 ================= */
 /* 섹션마다 최소 한 화면 높이, 내용은 세로 가운데 */
 .sec, #gallery, #footer { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; }
-/* 펼치는 내용이 있는 섹션은 위에서부터 쌓아, 열고 닫을 때 위쪽이 움직이지 않게 */
+/* 펼치는 내용이 있는 섹션은 위에서부터 쌓고, 위 여백은 스크립트가 접힌 상태 기준 가운데로 맞춘다 */
 #info { justify-content: flex-start; padding-top: max(110px, 16svh); }
 .sec { padding: 110px 9%; }
 .sec > * { width: 100%; }

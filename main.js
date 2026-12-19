@@ -403,6 +403,24 @@
     });
   });
 
+  /* ---------------- 안내 섹션: 접힌 상태 기준으로 세로 가운데 ----------------
+     위 여백을 한 번 계산해 고정해 두면, 펼칠 때는 아래로만 늘어나 위쪽이 흔들리지 않는다. */
+  const info = $('#info');
+  let infoW = 0;
+  const centerInfo = () => {
+    if (info.querySelector('.acct details[open]') || innerWidth === infoW) return;
+    infoW = innerWidth;
+    const kids = [...info.children];
+    const first = kids[0], last = kids[kids.length - 1];
+    const h = last.offsetTop + last.offsetHeight - first.offsetTop;
+    const vh = document.documentElement.clientHeight;
+    const pb = parseFloat(getComputedStyle(info).paddingBottom);
+    info.style.paddingTop = `${Math.max(pb, Math.round((vh - h) / 2))}px`;
+  };
+  centerInfo();
+  document.fonts && document.fonts.ready.then(() => { infoW = 0; centerInfo(); });
+  addEventListener('resize', centerInfo);
+
   /* ---------------- 엔딩 크레딧 ---------------- */
   const footer = $('#footer');
   const replay = () => { footer.classList.remove('rolling'); requestAnimationFrame(() => requestAnimationFrame(() => footer.classList.add('rolling'))); };
