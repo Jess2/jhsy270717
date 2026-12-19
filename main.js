@@ -39,7 +39,7 @@
       <h1 class="cv-names cv-anim" style="--d:1.1s">${esc(W.groom.name)}<i>and</i>${esc(W.bride.name)}</h1>
       <p class="cv-where cv-anim" style="--d:1.3s">${esc(W.venue.name)}${W.venue.hall ? ` ${esc(W.venue.hall)}` : ''}</p>
     </div>
-    <span class="cv-cue" aria-hidden="true"></span>
+    <span class="cv-cue cv-anim" style="--d:1.8s" aria-hidden="true">SCROLL<i></i></span>
   </section>`);
 
   // 인사말: 밤의 숲, 떨어지는 잎
