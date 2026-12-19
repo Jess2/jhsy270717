@@ -55,7 +55,8 @@
   </section>`);
 
   // 신랑 · 신부
-  const person = (p, label) => `<div class="person" data-reveal>
+  const person = (p, label, i) => `<div class="person" data-reveal style="--d:${0.1 + i * 0.15}s">
+      <div class="p-photo">${photo(p.photo, p.name, label === 'GROOM' ? '신랑 사진' : '신부 사진')}</div>
       <p class="p-label">${label}</p>
       <p class="p-name">${esc(p.name)}</p>
       <p class="p-par">${esc(p.father)} · ${esc(p.mother)}<small>의 ${esc(p.relation)}</small></p>
@@ -63,7 +64,8 @@
   html.push(`
   <section id="people" class="sec center">
     <p class="label" data-reveal>GROOM &amp; BRIDE</p>
-    <div class="people">${person(W.groom, 'GROOM')}<span class="amp" aria-hidden="true">&amp;</span>${person(W.bride, 'BRIDE')}</div>
+    <h2 class="title" data-reveal>저희 두 사람을 소개합니다</h2>
+    <div class="people">${person(W.groom, 'GROOM', 0)}<span class="amp" aria-hidden="true">&amp;</span>${person(W.bride, 'BRIDE', 1)}</div>
   </section>`);
 
   // 장면별 이야기: 장마다 여러 장의 사진
@@ -123,7 +125,7 @@
     cells.push(`<span${cls ? ` class="${cls}"` : ''}>${day}</span>`);
   }
   html.push(`
-  <section id="date" class="sec">
+  <section id="date" class="sec cream">
     <p class="label" data-reveal>THE DAY</p>
     <h2 class="title" data-reveal>그날, 이곳에서</h2>
     <div class="ticket" data-reveal style="--d:.1s">
@@ -148,7 +150,7 @@
   // 오시는 길 + 안내
   const q = encodeURIComponent(W.venue.name);
   html.push(`
-  <section id="location" class="sec cream">
+  <section id="location" class="sec">
     <p class="label" data-reveal>LOCATION</p>
     <h2 class="title" data-reveal>오시는 길</h2>
     <div class="loc-grid">
@@ -201,7 +203,7 @@
       </div>
     </div>`).join('');
   html.push(`
-  <section id="account" class="sec">
+  <section id="account" class="sec cream">
     <p class="label" data-reveal>WITH LOVE</p>
     <h2 class="title" data-reveal>마음 전하실 곳</h2>
     <p class="love-msg" data-reveal style="--d:.1s">참석이 어려우신 분들을 위해 계좌번호를 남겨 둡니다.<br>너그러운 마음으로 양해 부탁드립니다.</p>
@@ -397,21 +399,35 @@
   document.addEventListener('click', (e) => {
     if (reduce || !lb.hidden || !e.isTrusted) return;
     const dark = !!document.elementFromPoint(e.clientX, e.clientY)?.closest('.forest');
-    for (let i = 0; i < 7; i++) {
+    // 물결처럼 번지는 옅은 원
+    const ring = document.createElement('b');
+    ring.style.cssText = `left:${e.clientX}px;top:${e.clientY}px;border-color:${dark ? 'rgba(185,203,168,.5)' : 'rgba(79,107,71,.35)'}`;
+    leafLayer.append(ring);
+    ring.animate([
+      { transform: 'translate(-50%, -50%) scale(.2)', opacity: 0.9 },
+      { transform: 'translate(-50%, -50%) scale(1)', opacity: 0 },
+    ], { duration: 1400, easing: 'cubic-bezier(.2,.7,.3,1)' }).onfinish = () => ring.remove();
+    // 바람에 실려 천천히 내려앉는 잎 몇 장
+    const n = Math.round(rand(2, 4));
+    for (let i = 0; i < n; i++) {
       const leaf = document.createElement('i');
-      const size = rand(9, 16);
-      leaf.style.cssText = `left:${e.clientX}px;top:${e.clientY}px;width:${size}px;height:${size}px;background:${dark ? (i % 3 ? '#B9CBA8' : '#8FA882') : (i % 3 ? '#4F6B47' : '#8FA882')}`;
+      const size = rand(8, 13);
+      leaf.style.cssText = `left:${e.clientX + rand(-24, 24)}px;top:${e.clientY + rand(-18, 6)}px;width:${size}px;height:${size}px;background:${dark ? (i % 2 ? '#B9CBA8' : '#93AC86') : (i % 2 ? '#5E7A55' : '#93AC86')}`;
       leafLayer.append(leaf);
-      const dx = rand(-70, 70);
-      const up = rand(30, 80);
-      const fall = rand(140, 260);
-      const spin = rand(-260, 260);
-      leaf.animate([
-        { transform: 'translate(-50%, -50%) scale(.2) rotate(0deg)', opacity: 0 },
-        { transform: `translate(calc(-50% + ${dx * 0.6}px), calc(-50% - ${up}px)) scale(1) rotate(${spin * 0.3}deg)`, opacity: 0.95, offset: 0.18 },
-        { transform: `translate(calc(-50% + ${dx + rand(-20, 20)}px), calc(-50% + ${fall * 0.45}px)) rotate(${spin * 0.65}deg)`, opacity: 0.85, offset: 0.6 },
-        { transform: `translate(calc(-50% + ${dx * 0.7}px), calc(-50% + ${fall}px)) rotate(${spin}deg)`, opacity: 0 },
-      ], { duration: rand(2000, 3000), easing: 'cubic-bezier(.25,.6,.4,1)' }).onfinish = () => leaf.remove();
+      const drift = rand(-40, 40);
+      const sway = rand(14, 26) * (Math.random() < 0.5 ? -1 : 1);
+      const fall = rand(150, 230);
+      const r0 = rand(0, 360);
+      const kf = [];
+      for (let k = 0; k <= 6; k++) {
+        const t = k / 6;
+        kf.push({
+          transform: `translate(calc(-50% + ${drift * t + Math.sin(t * Math.PI * 2) * sway}px), calc(-50% + ${fall * t}px)) rotate(${r0 + Math.sin(t * Math.PI * 2) * 40 + t * 60}deg)`,
+          opacity: k === 0 ? 0 : k === 1 ? 0.75 : k === 6 ? 0 : 0.75 - t * 0.25,
+          offset: t,
+        });
+      }
+      leaf.animate(kf, { duration: rand(4200, 5600), delay: i * 140, easing: 'cubic-bezier(.33,.1,.5,1)', fill: 'backwards' }).onfinish = () => leaf.remove();
     }
   });
 

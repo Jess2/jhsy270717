@@ -115,7 +115,7 @@ img { display: block; max-width: 100%; }
 .forest { position: relative; z-index: 1; background: var(--forest); color: var(--on); }
 .forest::before, .forest::after {
   content: ""; position: absolute; left: 0; right: 0; height: 56px; pointer-events: none;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 80' preserveAspectRatio='none'%3E%3Cpath fill='%23B9CBA8' fill-opacity='.18' d='M0 80L0 47.2C10 46.6 40 44.5 60 43.4C80 42.4 100 41.4 120 41.0C140 40.6 160 41.8 180 40.8C200 39.8 220 36.3 240 34.9C260 33.5 280 31.5 300 32.3C320 33.0 340 37.7 360 39.5C380 41.3 400 43.2 420 43.0C440 42.8 460 39.5 480 38.4C500 37.2 520 37.0 540 36.0C560 34.9 580 34.7 600 32.1C620 29.4 640 23.3 660 20.1C680 16.9 700 13.4 720 12.8C740 12.2 760 15.5 780 16.6C800 17.6 820 18.6 840 19.0C860 19.4 880 18.2 900 19.2C920 20.2 940 23.7 960 25.1C980 26.5 1000 28.5 1020 27.7C1040 27.0 1060 22.3 1080 20.5C1100 18.7 1120 16.8 1140 17.0C1160 17.2 1180 20.5 1200 21.6C1220 22.8 1240 23.0 1260 24.0C1280 25.1 1300 25.3 1320 27.9C1340 30.6 1360 36.7 1380 39.9C1400 43.1 1430 46.0 1440 47.2L1440 80Z'/%3E%3Cpath fill='%234F6B47' fill-opacity='.45' d='M0 80L0 47.4C10 47.3 40 47.0 60 46.5C80 46.0 100 44.5 120 44.5C140 44.5 160 48.1 180 46.5C200 45.0 220 38.5 240 35.2C260 31.9 280 26.5 300 26.4C320 26.4 340 32.4 360 34.9C380 37.4 400 39.2 420 41.5C440 43.9 460 48.0 480 49.3C500 50.5 520 50.0 540 49.2C560 48.3 580 43.3 600 44.2C620 45.0 640 52.0 660 54.3C680 56.6 700 58.3 720 57.8C740 57.3 760 53.8 780 51.4C800 49.0 820 46.7 840 43.4C860 40.0 880 32.7 900 31.4C920 30.0 940 33.7 960 35.4C980 37.1 1000 41.5 1020 41.6C1040 41.6 1060 36.6 1080 35.8C1100 35.0 1120 36.0 1140 36.6C1160 37.1 1180 36.8 1200 38.9C1220 40.9 1240 45.2 1260 48.9C1280 52.7 1300 60.4 1320 61.2C1340 62.0 1360 56.0 1380 53.7C1400 51.4 1430 48.5 1440 47.4L1440 80Z'/%3E%3Cpath fill='%231E2B20' fill-opacity='1' d='M0 80L0 55.0C10 54.0 40 50.4 60 48.8C80 47.2 100 45.3 120 45.4C140 45.5 160 47.9 180 49.4C200 51.0 220 52.1 240 54.6C260 57.1 280 62.9 300 64.3C320 65.6 340 62.7 360 62.7C380 62.7 400 65.1 420 64.4C440 63.8 460 58.6 480 58.6C500 58.5 520 63.1 540 64.1C560 65.2 580 64.1 600 65.0C620 66.0 640 69.8 660 69.7C680 69.5 700 66.3 720 64.2C740 62.1 760 59.5 780 57.2C800 54.9 820 52.2 840 50.7C860 49.1 880 47.5 900 47.9C920 48.3 940 52.2 960 53.1C980 54.0 1000 52.6 1020 53.1C1040 53.6 1060 56.8 1080 56.1C1100 55.4 1120 49.8 1140 49.1C1160 48.4 1180 51.4 1200 52.0C1220 52.5 1240 50.4 1260 52.4C1280 54.3 1300 61.1 1320 63.5C1340 66.0 1360 66.2 1380 67.2C1400 68.2 1430 69.2 1440 69.7L1440 80Z'/%3E%3C/svg%3E") center bottom / 100% 100% no-repeat;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 80' preserveAspectRatio='none'%3E%3Cpath fill='%231E2B20' fill-opacity='1' d='M0 80L0 52.5C10 51.8 40 49.3 60 48.1C80 47.0 100 45.7 120 45.7C140 45.6 160 46.6 180 48.0C200 49.4 220 52.1 240 54.1C260 56.0 280 58.4 300 59.7C320 60.9 340 61.4 360 61.5C380 61.5 400 60.5 420 60.0C440 59.5 460 58.6 480 58.6C500 58.6 520 59.3 540 60.1C560 60.9 580 62.6 600 63.4C620 64.2 640 65.1 660 64.9C680 64.6 700 63.3 720 61.7C740 60.1 760 57.3 780 55.3C800 53.2 820 50.8 840 49.6C860 48.5 880 48.1 900 48.2C920 48.4 940 49.7 960 50.5C980 51.2 1000 52.5 1020 52.8C1040 53.1 1060 52.9 1080 52.4C1100 52.0 1120 50.6 1140 50.1C1160 49.6 1180 48.9 1200 49.4C1220 49.8 1240 51.2 1260 52.9C1280 54.6 1300 57.5 1320 59.4C1340 61.4 1360 63.7 1380 64.7C1400 65.7 1430 65.2 1440 65.4L1440 80Z'/%3E%3C/svg%3E") center bottom / 100% 100% no-repeat;
 }
 .forest::before { top: -55px; }
 .forest::after { bottom: -55px; transform: scaleY(-1); }
@@ -153,7 +153,7 @@ body.opened .cv-anim { opacity: 1; transform: none; }
 .sec > * { width: 100%; }
 .sec > * { max-width: var(--col); margin-inline: auto; }
 .sec.center { text-align: center; }
-.sec.cream { background: var(--cream); }
+.sec.cream { background: var(--cream); --bg: var(--cream); }
 .label { display: flex; align-items: center; gap: 12px; font: 500 11px/1 var(--en); letter-spacing: .24em; color: var(--acc); margin-bottom: 18px; }
 .label::before { content: ""; width: 24px; height: 1px; background: currentColor; }
 .center .label { justify-content: center; }
@@ -183,12 +183,16 @@ body.opened .cv-anim { opacity: 1; transform: none; }
 .greet p + p { margin-top: 26px; }
 
 /* ================= 신랑 · 신부 ================= */
-#people { padding: 150px 9% 150px; }
-.people { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 4px; margin-top: 34px; }
-.amp { font: italic 400 34px/1 var(--it); color: var(--sage); }
-.p-label { font: 500 10px/1 var(--en); letter-spacing: .28em; color: var(--acc); }
-.p-name { font: 700 24px/1.4 var(--serif); letter-spacing: .08em; margin-top: 12px; }
-.p-par { font-size: 13px; color: var(--soft); margin-top: 8px; line-height: 1.6; }
+#people { padding: 130px 9% 120px; }
+.people { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; max-width: 520px; margin: 0 auto; }
+.person { min-width: 0; }
+.p-photo { aspect-ratio: 3 / 4; border-radius: 999px 999px 6px 6px; overflow: hidden; background: var(--cream); }
+.p-photo img, .p-photo .ph { width: 100%; height: 100%; object-fit: cover; }
+.p-photo .ph { background: linear-gradient(170deg, #EEF0E8, #E2E7DA); }
+.amp { position: absolute; left: 50%; top: 37%; transform: translate(-50%, -50%); z-index: 1; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; background: var(--paper); font: italic 400 26px/1 var(--it); color: var(--acc); box-shadow: 0 4px 14px rgba(30,43,32,.08); }
+.p-label { font: 500 10px/1 var(--en); letter-spacing: .28em; color: var(--acc); margin-top: 22px; }
+.p-name { font: 700 22px/1.4 var(--serif); letter-spacing: .08em; margin-top: 10px; }
+.p-par { font-size: 13px; color: var(--soft); margin-top: 6px; line-height: 1.6; }
 .p-par small { display: block; font-size: 12px; color: var(--faint); }
 
 /* ================= 장면별 이야기 (숲) ================= */
@@ -239,10 +243,10 @@ body.opened .cv-anim { opacity: 1; transform: none; }
 .tk-rows > div { display: grid; grid-template-columns: 62px 1fr; align-items: baseline; }
 .tk-rows dt { font: 500 10px/1 var(--en); letter-spacing: .2em; color: var(--faint); }
 .tk-rows dd { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; word-break: keep-all; }
-.tk-rows b { font: 700 21px/1.3 var(--it); letter-spacing: .02em; color: var(--forest); font-variant-numeric: lining-nums; }
+.tk-rows b { font: 700 18px/1.4 var(--serif); letter-spacing: .02em; color: var(--forest); }
 .tk-rows small { font-size: 13px; color: var(--acc); }
 .tk-cut { position: relative; border-top: 1.5px dashed var(--line); margin: 0 16px; }
-.tk-cut::before, .tk-cut::after { content: ""; position: absolute; top: -12px; width: 22px; height: 22px; border-radius: 50%; background: var(--paper); box-shadow: inset 0 0 6px rgba(60,58,50,.06); }
+.tk-cut::before, .tk-cut::after { content: ""; position: absolute; top: -12px; width: 22px; height: 22px; border-radius: 50%; background: var(--bg, var(--paper)); box-shadow: inset 0 0 6px rgba(60,58,50,.06); }
 .tk-cut::before { left: -28px; }
 .tk-cut::after { right: -28px; }
 .tk-cal { padding: 26px 26px 30px; }
@@ -311,13 +315,13 @@ body.opened .cv-anim { opacity: 1; transform: none; }
 .ending { font: italic 400 clamp(34px, 9vw, 52px)/1.2 var(--it); color: var(--on); }
 .end-thanks { font: 400 14px/2 var(--serif); color: var(--on-soft); margin-top: 18px; }
 .credits {
-  position: relative; height: 330px; max-width: 420px; margin: 48px auto 0; overflow: hidden; cursor: pointer;
+  position: relative; height: 300px; max-width: 420px; margin: 48px auto 0; overflow: hidden; cursor: pointer;
   -webkit-mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent);
   mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent);
 }
-.roll { display: grid; gap: 42px; transform: translateY(340px); }
+.roll { display: grid; gap: 42px; transform: translateY(70px); }
 #footer.rolling .roll { animation: roll 24s linear .3s forwards; }
-@keyframes roll { from { transform: translateY(340px); } to { transform: translateY(calc(-100% + 200px)); } }
+@keyframes roll { from { transform: translateY(70px); } to { transform: translateY(calc(-100% + 200px)); } }
 .cr .ck { font: 500 10px/1 var(--en); letter-spacing: .26em; color: var(--sage); }
 .cr .cv { font: 400 15px/1.9 var(--serif); color: var(--on); margin-top: 10px; }
 .sig { font: 400 30px/1.2 var(--pen); color: var(--on); margin-top: 40px; }
@@ -385,8 +389,9 @@ body.opened .cv-anim { opacity: 1; transform: none; }
   .greet p, .chapter .txt { font-size: 17px; }
   #greeting { padding: 170px 8% 200px; }
 
-  #people { padding: 200px 8%; }
-  #people > .people { max-width: 760px; }
+  #people { padding: 180px 8% 160px; }
+  #people > .people { max-width: 640px; gap: 40px; }
+  .p-name { font-size: 26px; }
   .p-name { font-size: 32px; }
   .p-par { font-size: 15px; }
   .amp { font-size: 48px; }
@@ -414,7 +419,7 @@ body.opened .cv-anim { opacity: 1; transform: none; }
   .tk-main { padding: 40px 44px; }
   .tk-rows { margin: auto 0; row-gap: 30px; }
   .tk-rows > div { grid-template-columns: 80px 1fr; }
-  .tk-rows b { font-size: 26px; }
+  .tk-rows b { font-size: 22px; }
   .tk-cut { border-top: 0; border-left: 1.5px dashed var(--line); margin: 16px 0; }
   .tk-cut::before, .tk-cut::after { left: -12px; right: auto; }
   .tk-cut::before { top: -28px; }
@@ -440,4 +445,5 @@ body.opened .cv-anim { opacity: 1; transform: none; }
 
 /* 누르는 곳마다 떨어지는 나뭇잎 */
 .leaf-layer { position: fixed; inset: 0; z-index: 45; pointer-events: none; overflow: hidden; }
+.leaf-layer b { position: absolute; width: 64px; height: 64px; border: 1px solid; border-radius: 50%; }
 .leaf-layer i { position: absolute; border-radius: 0 80% 0 80%; will-change: transform, opacity; }

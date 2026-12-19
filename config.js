@@ -4,8 +4,8 @@
  * - 사진·그림은 images/ 폴더에 넣고 경로를 적어 주세요. 비워 두면 '자리' 표시가 나와요.
  */
 window.WEDDING = {
-  groom: { name: '신랑', en: 'Groom', father: '○○○', mother: '○○○', relation: '아들' },
-  bride: { name: '신부', en: 'Bride', father: '○○○', mother: '○○○', relation: '딸' },
+  groom: { name: '신랑', en: 'Groom', father: '○○○', mother: '○○○', relation: '아들', photo: '' },
+  bride: { name: '신부', en: 'Bride', father: '○○○', mother: '○○○', relation: '딸', photo: '' },
 
   // 예식 일시 (한국 시간)
   date: '2027-07-17T12:00:00+09:00',

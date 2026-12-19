@@ -15,6 +15,7 @@
    - 첫 화면 손글씨: `intro.handwriting` (배경이 투명한 PNG). 줄 수는 `intro.handwritingLines`에 적으면 한 줄씩 써지듯 나타나요. 비워 두면 `intro.lines` 글자가 대신 보여요.
    - 첫 화면 일러스트: `intro.illustration`. '청첩장 열기'를 누르면 표지 사진으로 바뀌니, 표지 사진과 같은 구도로 그리면 자연스러워요.
    - 표지 사진: `cover.photo` (세로 사진 추천)
+   - 신랑·신부 소개 사진: `groom.photo`, `bride.photo` (세로 3:4, 위쪽이 둥근 아치 모양으로 잘려요)
    - 장면별 이야기: `chapters[].photos`에 `{ src: '경로', cap: '사진 설명' }`을 여러 개 넣으면 옆으로 넘겨져요.
    - 갤러리: `gallery`
 
