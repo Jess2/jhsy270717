@@ -256,7 +256,12 @@
     if (ms <= 0) { countEl.hidden = true; return; }
     const s = Math.floor(ms / 1000);
     const parts = [[Math.floor(s / 86400), 'DAYS'], [Math.floor(s / 3600) % 24, 'HOURS'], [Math.floor(s / 60) % 60, 'MIN'], [s % 60, 'SEC']];
-    countEl.innerHTML = parts.map(([v, l]) => `<div><b>${pad(v)}</b><small>${l}</small></div>`).join('');
+    if (!countEl.children.length) countEl.innerHTML = parts.map(([, l]) => `<div><b></b><small>${l}</small></div>`).join('');
+    parts.forEach(([v], i) => {
+      const el = countEl.children[i].firstChild;
+      const t = pad(v);
+      if (el.textContent !== t) el.textContent = t;
+    });
   };
   tick();
   setInterval(tick, 1000);
@@ -306,6 +311,8 @@
   $$('[data-reveal]').forEach((el) => (reduce ? el.classList.add('in') : io.observe(el)));
 
   /* ---------------- 장면: 하나씩 스르륵 + 사진 자동 넘김 ---------------- */
+  let pageScrolling = 0;
+  addEventListener('scroll', () => { pageScrolling = Date.now(); }, { passive: true });
   $$('.chapter').forEach((ch, ci) => {
     const list = shots(W.chapters[ci]);
     const track = $('.reel-track', ch);
@@ -325,7 +332,11 @@
     const run = () => {
       clearTimeout(timer);
       if (!visible || reduce || list.length < 2) return;
-      timer = setTimeout(() => { go((at + 1) % list.length); run(); }, 3600);
+      timer = setTimeout(() => {
+        if (Date.now() - pageScrolling < 700) { run(); return; }
+        go((at + 1) % list.length);
+        run();
+      }, 3600);
     };
     let idle;
     track.addEventListener('scroll', () => {
@@ -393,7 +404,7 @@
 
   /* ---------------- 엔딩 크레딧 ---------------- */
   const footer = $('#footer');
-  const replay = () => { footer.classList.remove('rolling'); void footer.offsetWidth; footer.classList.add('rolling'); };
+  const replay = () => { footer.classList.remove('rolling'); requestAnimationFrame(() => requestAnimationFrame(() => footer.classList.add('rolling'))); };
   // 크레딧이 화면 안쪽까지 충분히 올라왔을 때 시작하고,
   // 화면 밖으로 완전히 벗어나면 되감아 두었다가 다시 오면 처음부터 재생
   let rolled = false;
